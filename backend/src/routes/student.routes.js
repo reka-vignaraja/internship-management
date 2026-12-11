@@ -2,10 +2,17 @@ const express = require("express");
 
 const router = express.Router();
 
-router.get("/", (req, res) => {
-  res.status(200).json({
-    message: "Student Route Working Successfully"
-  });
-});
+// Import Student Controllers
+const {
+  getStudents,
+  addStudent,
+} = require("../controllers/student.controller");
 
+// GET - Retrieve Students
+router.get("/", getStudents);
+
+// POST - Add Student
+router.post("/", addStudent);
+
+// Export Router
 module.exports = router;
