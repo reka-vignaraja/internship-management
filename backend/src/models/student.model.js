@@ -4,38 +4,45 @@ const studentSchema = new mongoose.Schema(
   {
     name: {
       type: String,
-      required: true
+      required: true,
+      trim: true,
     },
 
     email: {
       type: String,
       required: true,
-      unique: true
+      unique: true,
+      lowercase: true,
+      trim: true,
     },
 
     phone: {
       type: String,
-      required: true
+      required: true,
     },
 
     course: {
       type: String,
-      required: true
+      required: true,
     },
 
     age: {
       type: Number,
-      required: true
+      required: true,
+      min: 18,
     },
 
     status: {
       type: String,
-      default: "Active"
-    }
+      default: "Active",
+    },
   },
   {
-    timestamps: true
+    timestamps: true,
   }
 );
 
-module.exports = mongoose.model("Student", studentSchema);
+module.exports = mongoose.model(
+  "Student",
+  studentSchema
+);

@@ -5,14 +5,14 @@ const router = express.Router();
 // Import Student Controllers
 const {
   getStudents,
-  addStudent,
+  createStudent,
 } = require("../controllers/student.controller");
 
 // GET - Retrieve Students
 router.get("/", getStudents);
 
 // POST - Add Student
-router.post("/", addStudent);
+router.post("/", createStudent);
 
 // Export Router
 module.exports = router;
