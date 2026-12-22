@@ -6,12 +6,41 @@ const getStudents = async (req, res, next) => {
     const students = await Student.find();
 
     return res.status(200).json({
-      status: "success",
+      success: true,
       count: students.length,
-      students,
+      data: students,
     });
 
   } catch (error) {
+    next(error);
+  }
+};
+
+// Get Student by ID
+const getStudentById = async (req, res, next) => {
+  try {
+    const student = await Student.findById(req.params.id);
+
+    if (!student) {
+      return res.status(404).json({
+        success: false,
+        message: "Student not found",
+      });
+    }
+
+    return res.status(200).json({
+      success: true,
+      data: student,
+    });
+
+  } catch (error) {
+    if (error.name === "CastError") {
+      return res.status(400).json({
+        success: false,
+        message: "Invalid student ID",
+      });
+    }
+
     next(error);
   }
 };
@@ -45,12 +74,90 @@ const createStudent = async (req, res, next) => {
       });
     }
 
-    // Other Server Errors
     next(error);
   }
 };
 
+// Update Student
+const updateStudent = async (req, res, next) => {
+  try {
+    const { id } = req.params;
+
+    if (!/^[a-fA-F0-9]{24}$/.test(id)) {
+      return res.status(400).json({
+        success: false,
+        message: "Invalid student ID"
+      });
+    }
+
+    const student = await Student.findByIdAndUpdate(
+      id,
+      req.body,
+      {
+        new: true,
+        runValidators: true
+      }
+    );
+
+    if (!student) {
+      return res.status(404).json({
+        success: false,
+        message: "Student not found"
+      });
+    }
+
+    res.status(200).json({
+      success: true,
+      message: "Student updated successfully",
+      data: student
+    });
+
+  } catch (error) {
+    if (error.name === "ValidationError") {
+      return res.status(400).json({
+        success: false,
+        message: error.message
+      });
+    }
+
+    next(error);
+  }
+};
+
+// Delete Student
+const deleteStudent = async (req, res, next) => {
+  try {
+    const { id } = req.params;
+
+    if (!/^[a-fA-F0-9]{24}$/.test(id)) {
+      return res.status(400).json({
+        success: false,
+        message: "Invalid student ID"
+      });
+    }
+
+    const student = await Student.findByIdAndDelete(id);
+
+    if (!student) {
+      return res.status(404).json({
+        success: false,
+        message: "Student not found"
+      });
+    }
+
+    res.status(200).json({
+      success: true,
+      message: "Student deleted successfully"
+    });
+
+  } catch (error) {
+    next(error);
+  }
+};
 module.exports = {
   getStudents,
+  getStudentById,
   createStudent,
+  updateStudent,
+  deleteStudent
 };

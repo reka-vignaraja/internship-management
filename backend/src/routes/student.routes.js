@@ -1,18 +1,30 @@
 const express = require("express");
 
-const router = express.Router();
-
 // Import Student Controllers
 const {
   getStudents,
+  getStudentById,
   createStudent,
+  updateStudent,
+  deleteStudent
 } = require("../controllers/student.controller");
 
-// GET - Retrieve Students
+const router = express.Router();
+
+// Get All Students
 router.get("/", getStudents);
 
-// POST - Add Student
+// Get Student by ID
+router.get("/:id", getStudentById);
+
+// Create Student
 router.post("/", createStudent);
+
+// Update Student
+router.put("/:id", updateStudent);
+
+// Delete Student
+router.delete("/:id", deleteStudent);
 
 // Export Router
 module.exports = router;

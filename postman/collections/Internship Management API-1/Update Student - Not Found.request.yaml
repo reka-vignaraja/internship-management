@@ -1,0 +1,20 @@
+$kind: http-request
+description: ""
+url: http://localhost:5000/api/students/6b24bb5aa9a37f73caf55000
+method: PUT
+body:
+  type: json
+  content: "{\r
+
+    \  \"name\": \"John Smith\",\r
+
+    \  \"email\": \"johnsmith@gmail.com\",\r
+
+    \  \"phone\": \"0779876543\",\r
+
+    \  \"course\": \"Full Stack\",\r
+
+    \  \"age\": 24\r
+
+    }"
+order: 14000

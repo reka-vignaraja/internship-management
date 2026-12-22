@@ -1,0 +1,8 @@
+$kind: http-request
+description: ""
+url: http://localhost:5000/api/students/6b24bb5aa9a37f73caf558a5
+method: PUT
+body:
+  type: json
+  content: "{\r\n  \"name\": \"\"\r\n}"
+order: 15000
