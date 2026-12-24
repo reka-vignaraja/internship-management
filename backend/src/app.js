@@ -12,6 +12,9 @@ const taskRoutes = require("./routes/task.routes");
 
 const app = express();
 
+// Import Models
+require("./models/user.model");
+
 // Global Middleware
 app.use(logger);
 app.use(express.json());
