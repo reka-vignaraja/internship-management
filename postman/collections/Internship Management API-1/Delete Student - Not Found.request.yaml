@@ -2,4 +2,4 @@ $kind: http-request
 description: ""
 url: http://localhost:5000/api/students/6b24bb5aa9a37f73caf55786
 method: DELETE
-order: 18000
+order: 19000

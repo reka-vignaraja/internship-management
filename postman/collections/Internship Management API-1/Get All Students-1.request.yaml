@@ -1,5 +1,6 @@
 $kind: http-request
+name: Get All Students
 description: ""
 url: http://localhost:5000/api/students
 method: GET
-order: 9000
+order: 9038

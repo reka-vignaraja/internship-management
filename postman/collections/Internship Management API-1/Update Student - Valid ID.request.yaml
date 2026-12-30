@@ -1,6 +1,6 @@
 $kind: http-request
 description: ""
-url: http://localhost:5000/api/students/6b24bb5aa9a37f73caf558a5
+url: http://localhost:5000/api/students/
 method: PUT
 body:
   type: json
@@ -14,7 +14,7 @@ body:
 
     \  \"course\": \"Full Stack\",\r
 
-    \  \"age\": 24\r
+    \  \"age\": 26\r
 
     }"
-order: 12000
+order: 13000
