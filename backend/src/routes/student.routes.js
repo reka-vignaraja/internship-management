@@ -1,20 +1,27 @@
 const express = require("express");
 
+const router = express.Router();
+
 // Import Student Controllers
 const {
   getStudents,
   getStudentById,
   createStudent,
   updateStudent,
-  deleteStudent
+  deleteStudent,
 } = require("../controllers/student.controller");
 
-const router = express.Router();
+// Import Authentication Middleware
+const authMiddleware = require("../middleware/auth.middleware");
 
-// Get All Students
-router.get("/", getStudents);
+// ======================================
+// Student Routes
+// ======================================
 
-// Get Student by ID
+// Get All Students - Protected Route
+router.get("/", authMiddleware, getStudents);
+
+// Get Student By ID
 router.get("/:id", getStudentById);
 
 // Create Student
