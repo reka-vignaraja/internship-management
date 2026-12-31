@@ -1,0 +1,26 @@
+$kind: http-request
+description: ""
+url: http://localhost:5000/api/students
+method: POST
+body:
+  type: json
+  content: "{\r
+
+    \  \"name\": \"Trainer Test Student\",\r
+
+    \  \"email\": \"trainerteststudent@example.com\",\r
+
+    \  \"phone\": \"0779876543\",\r
+
+    \  \"course\": \"Full Stack\",\r
+
+    \  \"age\": 23,\r
+
+    \  \"status\": \"Active\"\r
+
+    }"
+auth:
+  type: bearer
+  credentials:
+    token: "{{json_web_token_0ffv}}"
+order: 35000

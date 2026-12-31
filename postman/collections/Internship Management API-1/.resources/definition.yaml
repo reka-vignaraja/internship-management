@@ -1,2 +1,18 @@
 $kind: collection
 name: Internship Management API
+variables:
+  - key: json_web_token_0k4z
+    secret: true
+    disabled: false
+  - key: json_web_token_14bl
+    secret: true
+    disabled: false
+  - key: json_web_token_0ffv
+    secret: true
+    disabled: false
+  - key: json_web_token_05ts
+    secret: true
+    disabled: false
+  - key: json_web_token_03kw
+    secret: true
+    disabled: false

@@ -1,8 +1,5 @@
 const express = require("express");
 
-const router = express.Router();
-
-// Import Student Controllers
 const {
   getStudents,
   getStudentById,
@@ -11,27 +8,39 @@ const {
   deleteStudent,
 } = require("../controllers/student.controller");
 
-// Import Authentication Middleware
-const authMiddleware = require("../middleware/auth.middleware");
+const protect = require("../middleware/auth.middleware");
+const authorizeRoles = require("../middleware/role.middleware");
 
-// ======================================
-// Student Routes
-// ======================================
+const router = express.Router();
 
-// Get All Students - Protected Route
-router.get("/", authMiddleware, getStudents);
+// View All Students - All Roles
+router.get("/", protect, getStudents);
 
-// Get Student By ID
-router.get("/:id", getStudentById);
+// View Student by ID - All Roles
+router.get("/:id", protect, getStudentById);
 
-// Create Student
-router.post("/", createStudent);
+// Create Student - Admin & Trainer
+router.post(
+  "/",
+  protect,
+  authorizeRoles("Admin", "Trainer"),
+  createStudent
+);
 
-// Update Student
-router.put("/:id", updateStudent);
+// Update Student - Admin & Trainer
+router.put(
+  "/:id",
+  protect,
+  authorizeRoles("Admin", "Trainer"),
+  updateStudent
+);
 
-// Delete Student
-router.delete("/:id", deleteStudent);
+// Delete Student - Admin Only
+router.delete(
+  "/:id",
+  protect,
+  authorizeRoles("Admin"),
+  deleteStudent
+);
 
-// Export Router
 module.exports = router;

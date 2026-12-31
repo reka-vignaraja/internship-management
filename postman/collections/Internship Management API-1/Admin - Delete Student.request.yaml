@@ -1,0 +1,9 @@
+$kind: http-request
+description: ""
+url: http://localhost:5000/api/students/6b35f3a6ce752e932d7249c7
+method: DELETE
+auth:
+  type: bearer
+  credentials:
+    token: "{{json_web_token_0ffv}}"
+order: 31000

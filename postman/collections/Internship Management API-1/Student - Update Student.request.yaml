@@ -1,0 +1,22 @@
+$kind: http-request
+description: ""
+url: http://localhost:5000/api/students/STUD6b361c70ce752e932d7249c9ENT_ID
+method: PUT
+body:
+  type: json
+  content: "{\r
+
+    \  \"name\": \"Student Updated User\",\r
+
+    \  \"course\": \"Full Stack\",\r
+
+    \  \"age\": 25,\r
+
+    \  \"status\": \"Active\"\r
+
+    }"
+auth:
+  type: bearer
+  credentials:
+    token: "{{json_web_token_03kw}}"
+order: 42000
